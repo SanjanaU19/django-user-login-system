@@ -1,0 +1,48 @@
+{% extends 'usertemplates/navbar.html' %}
+
+{% load static %}
+
+{% block title %}Update User{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'CSS/usercss/updateuser.css' %}">
+
+<div>
+    <h2>{{msg}}</h2>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h3 class="text-center mb-4">Update User Account</h3>
+
+    <input type="hidden" name="userid" value="{{userdb.id}}">
+
+    Username:
+    <input type="text" name="uname"
+           value="{{userdb.username}}" required>
+
+    Password:
+    <input type="password" name="passwd"
+           placeholder="Enter new password" value="{{userdb.password}}">
+
+    Mobile Number:
+    <input type="tel" name="mobno"
+           pattern="[6-9][0-9]{9}"
+           maxlength="10"
+           value="{{userdb.mobileno}}">
+
+     <button type="submit"
+            formaction="{% url 'showuserforupdatepage' %}">
+        Search User
+    </button>
+    <br><br>
+    <button type="submit"
+            formaction="{% url 'updateuser' %}">
+        Update User
+    </button>
+
+</form>
+
+{% endblock %}

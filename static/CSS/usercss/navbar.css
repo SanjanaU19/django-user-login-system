@@ -1,0 +1,82 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6fb;
+}
+
+/* Navbar Main Container */
+.navbar-custom {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Navbar List */
+.navbar-custom .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar Buttons */
+.navbar-custom .nav-link {
+    color: #e0e6f0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 11px 28px;
+    border-radius: 30px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.navbar-custom .nav-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Active Button */
+.navbar-custom .nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #4776e6, #6a5af9);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(71, 118, 230, 0.4);
+}
+
+/* Active Button Hover */
+.navbar-custom .nav-link.active:hover {
+    background: linear-gradient(135deg, #365fc5, #5544df);
+    transform: translateY(-3px);
+}
+
+/* Page Content */
+.container {
+    margin-top: 35px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .navbar-custom {
+        padding: 15px;
+    }
+
+    .navbar-custom .nav-pills {
+        gap: 10px;
+    }
+
+    .navbar-custom .nav-link {
+        padding: 9px 20px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,40 @@
+{% extends 'usertemplates/navbar.html' %}
+
+{% block title %}Create User{% endblock %}
+
+{% block content %}
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'CSS/usercss/createuser.css' %}">
+<div>
+    <h2>{{msg}}</h2>
+</div>
+<form method="POST">
+    {% csrf_token %}
+
+    <h3 class="text-center mb-4">Create Account</h3>
+
+    <input type="hidden" name="userid">
+
+    Username:
+    <input type="text" name="uname"
+           placeholder="Enter username" required>
+
+    Password:
+    <input type="password" name="passwd"
+           placeholder="Enter password" required>
+
+    Mobile Number:
+    <input type="tel" name="mobno"
+           placeholder="Enter mobile number"
+           pattern="[6-9][0-9]{9}"
+           maxlength="10"
+           required>
+
+    <button type="submit"
+            formaction="{% url 'createuser' %}">
+        Sign Up
+    </button>
+</form>
+
+{% endblock %}

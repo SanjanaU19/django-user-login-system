@@ -1,0 +1,106 @@
+{% extends 'usertemplates/navbar.html' %}
+
+{% block title %}
+Show All Users
+{% endblock %}
+
+{% block content %}
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'CSS/usercss/showalluser.css' %}">
+
+<!-- Search User Form -->
+<div class="search-container">
+
+    <form method="GET" action="{%url 'searchuser'%}" class="search-form">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Search user by username..."
+            value="{{ search_query }}"
+        >
+
+        <button type="submit" class="search-btn">
+            Search
+        </button>
+
+        <a href="{%url 'getshowalluser'%}" class="reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+</div>
+
+
+<div class="user-container">
+
+    <div class="page-header">
+        <div>
+            <h2>User Management</h2>
+            <p>View and manage all registered users.</p>
+        </div>
+        <br>
+        <a href="{% url 'getadduserpage' %}" class="add-btn">
+            + Add New User
+        </a>
+        <br>
+    </div>
+     
+    <div class="table-card">
+
+        <h4>Registered Users</h4>
+
+        <div class="table-responsive">
+            <table class="table user-table">
+
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Mobile Number</th>
+                        <th>Created At</th>
+                        <th colspan="2">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in userdb %}
+
+                    <tr>
+                        <td>{{ user.userid }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.mobileno }}</td>
+                        <td>{{ user.created_at }}</td>
+                        
+
+                        <td>
+                            <button><a href="{%url 'getupdateuser'%}" class="edit-btn">Update</a></button>
+
+                            <button><a href="{%url 'deleteuser' user.username %}" class="delete-btn">Delete</a></button>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No users found!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

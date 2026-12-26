@@ -1,0 +1,52 @@
+{% extends 'usertemplates/navbar.html' %}
+{% load static %}
+
+{% block title %}Login Page{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{% static 'CSS/usercss/login.css' %}">
+
+<div class="login-container">
+
+    <h2>Welcome Back!</h2>
+
+    <p class="login-subtitle">
+        Login to your User Management Account
+    </p>
+
+    {% if msg %}
+        <p class="error-message">{{ msg }}</p>
+    {% endif %}
+
+    <form method="POST" action="{% url 'loginuser' %}">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text"
+               name="uname"
+               placeholder="Enter your username"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="passwd"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit">Login →</button>
+
+    </form>
+
+    <div class="register-link">
+        <p>Don't have an account? <center><a href="{%url 'getadduserpage'%}">Create New Account</a></center></p>
+    </div>
+
+    <p class="login-footer">
+        User Management System
+    </p>
+
+</div>
+
+{% endblock %}
